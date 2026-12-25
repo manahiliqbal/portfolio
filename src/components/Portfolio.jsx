@@ -1,14 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   about as aboutData,
+  caseStudies,
   certifications,
   education,
   experience,
   hero,
+  heroMilestone,
+  heroStats,
   human,
   navSections,
   projects,
   sectionCopy,
+  services,
   skillClusters,
 } from '../data/portfolioData';
 import { useActiveSection } from '../hooks/useActiveSection';
@@ -16,8 +20,10 @@ import { IconCheck } from './icons';
 import SiteNav from './SiteNav';
 import NotebookDecor, { PaperPin } from './NotebookDecor';
 import EmbeddingScatter from './EmbeddingScatter';
+import FlowDiagram from './FlowDiagram';
 import { sectionDecors } from '../data/sectionDecors';
 import '../styles/portfolio.css';
+import '../styles/redesign.css';
 
 function MixedText({ parts }) {
   return parts.map((part, index) => {
@@ -33,145 +39,113 @@ function MixedText({ parts }) {
   });
 }
 
-function ProjectAccordion({ items }) {
-  const [openIndex, setOpenIndex] = useState(0);
-
+function ProjectLinks({ links }) {
+  const items = [
+    ['live', 'Live'],
+    ['github', 'GitHub'],
+    ['demo', 'Demo'],
+  ].filter(([key]) => links?.[key]);
+  if (!items.length) return null;
   return (
-    <div className="project-accordion">
-      {items.map((project, i) => {
-        const isOpen = openIndex === i;
-        return (
-          <article
-            key={project.name}
-            className={`accordion-item${isOpen ? ' accordion-item--open' : ''}`}
-          >
-            <button
-              type="button"
-              className="accordion-header"
-              onClick={() => setOpenIndex(isOpen ? -1 : i)}
-              aria-expanded={isOpen}
-            >
-              <span className="accordion-num">{project.num}</span>
-              <span className="accordion-heading">
-                <span className="accordion-title-row">
-                  <span className="accordion-title">{project.name}</span>
-                  {project.badge && <span className="project-badge">{project.badge}</span>}
-                </span>
-                <span className="accordion-subtitle">{project.subtitle}</span>
-              </span>
-              <span className="accordion-toggle" aria-hidden="true">
-                {isOpen ? '×' : '+'}
-              </span>
-            </button>
-            {isOpen && (
-              <div className="accordion-body">
-                <p className="accordion-desc">{project.body}</p>
-                <div className="accordion-meta">
-                  <div className="accordion-meta-col">
-                    <p className="accordion-meta-label">Impact</p>
-                    <p className="accordion-meta-value">{project.impact}</p>
-                  </div>
-                  <div className="accordion-meta-col">
-                    <p className="accordion-meta-label">Stack</p>
-                    <div className="accordion-stack">
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="pill">
-                          <span className="pill-mark" aria-hidden="true">+</span> {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                {(project.links?.github || project.links?.demo || project.links?.live) && (
-                  <div className="accordion-links">
-                    {project.links.github && (
-                      <a
-                        className="accordion-link"
-                        href={project.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        GitHub →
-                      </a>
-                    )}
-                    {project.links.demo && (
-                      <a
-                        className="accordion-link"
-                        href={project.links.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Demo →
-                      </a>
-                    )}
-                    {project.links.live && (
-                      <a
-                        className="accordion-link"
-                        href={project.links.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Live →
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-          </article>
-        );
-      })}
+    <div className="card-links">
+      {items.map(([key, label]) => (
+        <a key={key} className="card-link" href={links[key]} target="_blank" rel="noopener noreferrer">
+          {label} →
+        </a>
+      ))}
     </div>
   );
 }
 
-function RoleAccordion({ roles }) {
-  const [openIndex, setOpenIndex] = useState(0);
-
+function Tags({ items }) {
   return (
-    <div className="timeline-roles">
-      {roles.map((role, i) => {
-        const isOpen = openIndex === i;
-        return (
-          <div
-            key={role.title}
-            className={`timeline-role${isOpen ? ' timeline-role--open' : ''}`}
-          >
-            <button
-              type="button"
-              className="timeline-role-header"
-              onClick={() => setOpenIndex(isOpen ? -1 : i)}
-              aria-expanded={isOpen}
-            >
-              <span className="timeline-role-title">{role.title}</span>
-              <span className="timeline-role-period">{role.period}</span>
-              <span className="timeline-role-toggle" aria-hidden="true">
-                {isOpen ? '×' : '+'}
-              </span>
-            </button>
-            {isOpen && (
-              <div className="timeline-role-body">
-                <ul className="timeline-points">
-                  {role.points.map((parts, pi) => (
-                    <li key={pi}>
-                      <MixedText parts={parts} />
-                    </li>
-                  ))}
-                </ul>
-                {role.stack && (
-                  <div className="timeline-stack">
-                    {role.stack.map((tech) => (
-                      <span key={tech} className="pill">
-                        <span className="pill-mark" aria-hidden="true">+</span> {tech}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+    <div className="tag-row">
+      {items.map((tag) => (
+        <span key={tag} className="pill">
+          <span className="pill-mark" aria-hidden="true">+</span> {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function CaseStudy({ study, index }) {
+  return (
+    <article className={`case-study${index === 0 ? ' case-study--lead' : ''}`} id={`work-${study.id}`}>
+      <header className="case-head">
+        <span className="case-index">{String(index + 1).padStart(2, '0')}</span>
+        <div className="case-titles">
+          <div className="case-title-row">
+            <h3 className="case-title">{study.name}</h3>
+            {study.badge && <span className="project-badge">{study.badge}</span>}
           </div>
-        );
-      })}
+          <p className="case-kicker">{study.kicker}</p>
+        </div>
+      </header>
+
+      <dl className="case-metrics">
+        {study.metrics.map((m) => (
+          <div key={m.label} className="case-metric">
+            <dt className="case-metric-value">{m.value}</dt>
+            <dd className="case-metric-label">{m.label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <FlowDiagram caption={study.diagram.caption} steps={study.diagram.steps} size={index === 0 ? 'large' : 'default'} />
+
+      <div className="case-body">
+        <div>
+          <p className="case-label">The problem</p>
+          <p className="case-text">{study.problem}</p>
+          <p className="case-label">My role</p>
+          <p className="case-text">{study.role}</p>
+        </div>
+        <div>
+          <p className="case-label">What I built</p>
+          <ul className="case-list">
+            {study.built.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <footer className="case-foot">
+        <Tags items={study.tags} />
+        <ProjectLinks links={study.links} />
+      </footer>
+    </article>
+  );
+}
+
+function RoleList({ roles }) {
+  return (
+    <div className="role-list">
+      {roles.map((role) => (
+        <div key={role.title} className="role">
+          <div className="role-head">
+            <span className="role-title">{role.title}</span>
+            <span className="role-period">{role.period}</span>
+          </div>
+          <ul className="timeline-points">
+            {role.points.map((parts, pi) => (
+              <li key={pi}>
+                <MixedText parts={parts} />
+              </li>
+            ))}
+          </ul>
+          {role.stack && (
+            <div className="timeline-stack">
+              {role.stack.map((tech) => (
+                <span key={tech} className="pill">
+                  <span className="pill-mark" aria-hidden="true">+</span> {tech}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
@@ -329,10 +303,10 @@ export default function Portfolio() {
                   type="button"
                   className="btn btn-primary"
                   onClick={() =>
-                    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+                    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
                   }
                 >
-                  View projects
+                  See my work
                 </button>
                 <button
                   type="button"
@@ -349,6 +323,19 @@ export default function Portfolio() {
                   </a>
                 )}
               </div>
+
+              <dl className="hero-stats">
+                {heroStats.map((stat, i) => (
+                  <div key={stat.label} className="hero-stat" style={{ '--i': i }}>
+                    <dt className="hero-stat-value">{stat.value}</dt>
+                    <dd className="hero-stat-label">{stat.label}</dd>
+                    <dd className="hero-stat-note">{stat.note}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="hero-milestone">
+                <span aria-hidden="true">✦</span> {heroMilestone}
+              </p>
             </div>
             <button
               type="button"
@@ -366,11 +353,7 @@ export default function Portfolio() {
 
         <section id="about" className="panel panel-alt">
           <NotebookSurface decorKey="about">
-            <SectionHeading
-              num="01"
-              title={aboutData.title}
-              subtitle={aboutData.subtitle}
-            />
+            <SectionHeading num="01" title={aboutData.title} subtitle={aboutData.subtitle} />
             <div className="about-grid">
               <div className="about-copy">
                 {aboutData.paragraphs.map((para) => (
@@ -389,32 +372,31 @@ export default function Portfolio() {
                 </ul>
               </div>
             </div>
+
           </NotebookSurface>
         </section>
 
-        <section id="skills" className="panel">
-          <NotebookSurface decorKey="skills">
-            <SectionHeading
-              num="02"
-              title="Skills & tools"
-              subtitle={sectionCopy.skills.subtitle}
-            />
-            <div className="skills-grid">
-              {skillClusters.map((cluster) => (
-                <article key={cluster.label} className="skill-card">
-                  <h3 className="skill-card-title">{cluster.label}</h3>
-                  <div className="skill-pills">
-                    {cluster.skills.map((skill) => (
-                      <span key={skill} className="pill">
-                        <span className="pill-mark" aria-hidden="true">+</span> {skill}
-                      </span>
-                    ))}
-                    {cluster.extra?.skills.map((skill) => (
-                      <span key={skill} className="pill">
-                        <span className="pill-mark" aria-hidden="true">+</span> {skill}
-                      </span>
-                    ))}
+        <section id="work" className="panel">
+          <NotebookSurface decorKey="projects">
+            <SectionHeading num="02" title="Selected work" subtitle={sectionCopy.work.subtitle} />
+            <div className="case-stack">
+              {caseStudies.map((study, i) => (
+                <CaseStudy key={study.id} study={study} index={i} />
+              ))}
+            </div>
+
+            <h3 className="subsection-title">{sectionCopy.sideProjects.title}</h3>
+            <div className="mini-grid">
+              {projects.map((project) => (
+                <article key={project.name} className="mini-card">
+                  <div className="mini-head">
+                    <h4 className="mini-title">{project.name}</h4>
+                    {project.badge && <span className="project-badge">{project.badge}</span>}
                   </div>
+                  <p className="mini-body">{project.body}</p>
+                  <p className="mini-impact">{project.impact}</p>
+                  <Tags items={project.tags} />
+                  <ProjectLinks links={project.links} />
                 </article>
               ))}
             </div>
@@ -423,11 +405,7 @@ export default function Portfolio() {
 
         <section id="experience" className="panel panel-alt">
           <NotebookSurface decorKey="experience">
-            <SectionHeading
-              num="03"
-              title="Experience"
-              subtitle={sectionCopy.experience.subtitle}
-            />
+            <SectionHeading num="03" title="Experience" subtitle={sectionCopy.experience.subtitle} />
             <div className="timeline">
               {experience.map((job) => (
                 <article key={job.org} className="timeline-item">
@@ -437,81 +415,105 @@ export default function Portfolio() {
                     <span className="timeline-location">{job.location}</span>
                   </div>
                   <h3 className="timeline-title">{job.org}</h3>
-                  <RoleAccordion roles={job.roles} />
+                  {job.roles.length > 1 && (
+                    <ol className="ladder" aria-label="Promotions">
+                      {[...job.roles].reverse().map((role) => (
+                        <li key={role.title} className="ladder-step">
+                          <span className="ladder-title">{role.title}</span>
+                          <span className="ladder-date">{role.period.split(' – ')[0]}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  <RoleList roles={job.roles} />
                 </article>
               ))}
             </div>
           </NotebookSurface>
         </section>
 
-        <section id="projects" className="panel">
-          <NotebookSurface decorKey="projects">
-            <SectionHeading
-              num="04"
-              title="Projects"
-              subtitle={sectionCopy.projects.subtitle}
-            />
-            <ProjectAccordion items={projects} />
+        <section id="skills" className="panel panel-compact">
+          <NotebookSurface decorKey="skills">
+            <SectionHeading num="04" title="Skills &amp; tools" subtitle={sectionCopy.skills.subtitle} />
+            <div className="skills-compact">
+                            <dl className="skill-rows">
+                {skillClusters.map((cluster) => (
+                  <div key={cluster.label} className="skill-row">
+                    <dt className="skill-row-label">{cluster.label}</dt>
+                    <dd className="skill-row-items">{cluster.skills.join(' · ')}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </NotebookSurface>
         </section>
 
-        <section id="education" className="panel panel-alt panel-compact">
+        <section id="services" className="panel panel-alt">
+          <NotebookSurface decorKey="skills">
+            <SectionHeading num="05" title="Work with me" subtitle={sectionCopy.services.subtitle} />
+            <div className="service-grid">
+              {services.map((service, i) => (
+                <article key={service.title} className="service-card" style={{ '--tilt': `${i % 2 ? 0.6 : -0.6}deg` }}>
+                  <h3 className="service-title">{service.title}</h3>
+                  <p className="service-pitch">{service.pitch}</p>
+                  <p className="service-proof">
+                    <span>Proof:</span> {service.proof}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <div className="service-cta">
+              <a
+                className="btn btn-primary"
+                href={`mailto:${sectionCopy.contact.email}?subject=${encodeURIComponent('Project enquiry')}`}
+              >
+                Tell me about your project
+              </a>
+            </div>
+          </NotebookSurface>
+        </section>
+
+        <section id="credentials" className="panel panel-compact">
           <NotebookSurface decorKey="education">
-            <SectionHeading
-              num="05"
-              title="Education"
-              subtitle={sectionCopy.education.subtitle}
-            />
-            <div className="edu-stack">
-              <article className="edu-block">
-                <p className="edu-school">{education.school}</p>
-                <p className="edu-degree">{education.degree}</p>
-                <p className="edu-period">{education.period}</p>
-                <p className="edu-gpa">
-                  <span className="edu-gpa-label">CGPA</span> {education.gpa}
-                </p>
-              </article>
-            </div>
-          </NotebookSurface>
-        </section>
+            <SectionHeading num="06" title="Education & certifications" subtitle={sectionCopy.credentials.subtitle} />
+            <article className="degree-card">
+              <div>
+                <p className="degree-school">{education.school}</p>
+                <p className="degree-name">{education.degree}</p>
+                <p className="degree-period">{education.period}</p>
+              </div>
+              <div className="degree-score">
+                <span className="degree-gpa">{education.gpa}</span>
+                <span className="degree-gpa-label">CGPA</span>
+                {education.honors && <span className="degree-honor">✦ {education.honors}</span>}
+              </div>
+            </article>
 
-        <section id="certifications" className="panel panel-compact">
-          <NotebookSurface decorKey="certifications">
-            <SectionHeading
-              num="06"
-              title="Certifications"
-              subtitle={sectionCopy.certifications.subtitle}
-            />
-            <div className="edu-stack">
-              <article className="edu-block">
-                <ul className="cert-list">
-                  {certifications.map((cert) => {
-                    const Body = cert.url ? 'a' : 'div';
-                    return (
-                      <li key={`${cert.course}-${cert.provider}`} className="cert-item">
-                        <Body
-                          className={`cert-body${cert.url ? ' cert-body--link' : ''}`}
-                          {...(cert.url
-                            ? { href: cert.url, target: '_blank', rel: 'noopener noreferrer' }
-                            : {})}
-                        >
-                          <IconCheck className="cert-check" size={14} />
-                          <span className="cert-text">
-                            <span className="cert-course">{cert.course}</span>
-                            <span className="cert-provider">{cert.provider}</span>
-                          </span>
-                          {cert.url && (
-                            <span className="cert-arrow" aria-hidden="true">
-                              ↗
-                            </span>
-                          )}
-                        </Body>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </article>
-            </div>
+            <h3 className="subsection-title cred-subtitle">Certifications</h3>
+            <ul className="cert-list cred-certs">
+              {certifications.map((cert) => {
+                const Body = cert.url ? 'a' : 'div';
+                return (
+                  <li key={`${cert.course}-${cert.provider}`} className="cert-item">
+                    <Body
+                      className={`cert-body${cert.url ? ' cert-body--link' : ''}`}
+                      {...(cert.url ? { href: cert.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      <IconCheck className="cert-check" size={14} />
+                      <span className="cert-text">
+                        <span className="cert-course">{cert.course}</span>
+                        <span className="cert-provider">{cert.provider}</span>
+                      </span>
+                      {cert.url && (
+                        <span className="cert-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      )}
+                    </Body>
+                  </li>
+                );
+              })}
+            </ul>
           </NotebookSurface>
         </section>
 

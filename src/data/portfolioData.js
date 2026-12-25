@@ -8,8 +8,8 @@ export const hero = {
     'I’m an AI engineer at PureLogics in Lahore, and I like shipping systems that work and that people actually enjoy using.',
   resumeUrl: '/Manahil_Iqbal_Resume.pdf',
   highlights: [
-    { label: 'Education', value: 'BS CS · PUCIT · 3.96 CGPA' },
-    { label: 'Focus', value: 'RAG & agentic AI' },
+    { label: 'Education', value: 'BS CS · PUCIT · 3.96 CGPA · Gold Medalist' },
+    { label: 'Focus', value: 'RAG, multi-agent AI & evaluation' },
     { label: 'Availability', value: 'Open to opportunities' },
     { label: 'Location', value: 'Lahore, Pakistan' },
   ],
@@ -36,16 +36,27 @@ export const hero = {
   ],
 };
 
+export const heroStats = [
+  { value: '15.1×', label: 'faster test writing with AI', note: 'ElixirIQ · 3 s vs 52 s' },
+  { value: '61→89%', label: 'legal-question routing accuracy', note: 'LegalBreeze · 18-question eval' },
+  { value: '119', label: 'automated tests in under four weeks', note: 'Law firm automation' },
+  { value: '3.96', label: 'CGPA in Computer Science', note: 'PUCIT · Gold Medalist' },
+]
+
+export const heroMilestone = 'Intern → Associate → AI Engineer in 15 months';
+
 export const about = {
   title: 'About me',
   subtitle: 'What I work on and how I like to build.',
   paragraphs: [
     'I build AI systems that ship: retrieval pipelines, agent workflows, and the backends that keep them running. I care about making complex tools feel simple for the people using them.',
-    'At PureLogics I’ve worked across the RAG stack — from the retrieval pipeline behind ElixirIQ to making LegalBreeze, a client chatbot built for real users, more reliable. Before that I interned at IREG-IT, TA’d 300+ students at PUCIT, and built projects where usability mattered as much as the metrics.'
+    'At PureLogics I’m the main engineer working with the product owner on ElixirIQ, an AI test management platform: I gather requirements, turn them into features, and build them — including its multi-agent Swarm flow. I’ve also made LegalBreeze, a legal-research assistant, more reliable and measurable, and worked directly with a US law firm client on their AI automation platform.',
+    'Before that I interned at IREG-IT, TA’d 300+ students at PUCIT, and built projects where usability mattered as much as the metrics.'
   ],
   focus: [
     'RAG & vector search',
-    'Agentic LLM workflows',
+    'Multi-agent LLM workflows',
+    'LLM evaluation & benchmarking',
     'Python backends (Django, Flask, Fast API)',
     'LLM features that feel human-friendly',
   ],
@@ -54,24 +65,30 @@ export const about = {
 export const navSections = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'certifications', label: 'Certifications' },
-  // { id: 'life', label: 'Life' },
+  { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
-];
+]
 
 export const sectionCopy = {
   skills: {
-    subtitle: 'Technologies I use regularly across AI and full-stack work.',
+    subtitle: 'What I reach for across AI and full-stack work.',
   },
   experience: {
-    subtitle: 'Roles where I built and shipped production systems.',
+    subtitle: 'Roles where I built and shipped AI systems with product owners and clients.',
   },
-  projects: {
-    subtitle: 'Selected work from university and industry.',
+  work: {
+    subtitle: 'Three systems I built with product owners and clients, and the numbers behind them.',
+  },
+  sideProjects: {
+    title: 'More projects',
+  },
+  services: {
+    subtitle: 'Available for freelance and contract work. Each service is backed by something I’ve already shipped.',
+  },
+  credentials: {
+    subtitle: 'Degree and courses.',
   },
   life: {
     subtitle: 'Hobbies and small details that don’t fit on a résumé.',
@@ -97,7 +114,7 @@ export const skillClusters = [
   },
   {
     label: 'Backend & frameworks',
-    skills: ['Django', 'FastAPI', 'Flask', 'Node.js', 'React', 'Tailwind CSS', 'MongoDB', 'PostgreSQL', 'SQLite', 'Oracle'],
+    skills: ['Django', 'FastAPI', 'Flask', 'Node.js', 'React', 'Tailwind CSS', 'SQLAlchemy', 'PostgreSQL', 'MongoDB', 'SQLite', 'Oracle'],
   },
   {
     label: 'AI / ML',
@@ -105,6 +122,7 @@ export const skillClusters = [
       'LangChain',
       'OpenAI API',
       'Gemini API',
+      'MCP',
       'Hugging Face',
       'TensorFlow',
       'Scikit-learn',
@@ -118,12 +136,12 @@ export const skillClusters = [
     skills: ['Chroma DB', 'Qdrant', 'FAISS', 'SBERT'],
   },
   {
-    label: 'Automation',
-    skills: ['Playwright', 'n8n', 'Make.com'],
+    label: 'Automation & integrations',
+    skills: ['Playwright', 'Playwright MCP', 'Stripe', 'Jira Cloud & Forge', 'Microsoft Graph', 'Google Sheets API', 'Webhooks'],
   },
   {
     label: 'Developer tools',
-    skills: ['Git', 'GitHub', 'Jira', 'Bitbucket', 'Postman', 'Jupyter Notebook'],
+    skills: ['Git', 'GitHub', 'Jira', 'Bitbucket', 'Docker', 'AWS (S3, EC2)', 'Postman', 'pytest', 'Claude Code'],
   },
 ];
 
@@ -138,36 +156,48 @@ export const experience = [
         period: 'June 2026 – Present',
         points: [
           [
-            'Engineered an end-to-end RAG pipeline for ElixirIQ that uses ChromaDB to map Software Requirements Specifications (SRS) against repository code, enabling automated coverage analysis and context-aware test case generation.',
+            'Built ElixirIQ’s Swarm multi-agent testing flow, chaining a requirement-analysis agent, a test-generation agent, a Playwright execution agent and a reporting agent; AI execution matches human pass/fail verdicts on ',
+            { stat: '91.2%' },
+            ' of compared test cases.',
           ],
           [
-            'Improved the reliability of LegalBreeze, a legal-domain RAG chatbot built for real users, by addressing statute retrieval, jurisdiction validation, hallucination detection, claim verification, and structured response generation.',
+            'Re-architected web-search routing for LegalBreeze, a legal-research RAG platform, with an LLM query classifier and keyword safety net, raising routing accuracy from ',
+            { stat: '61% to 89%' },
+            ' and cutting missed research triggers from 6 to 0.',
+          ],
+          [
+            'Built an LLM evaluation harness measuring cost, latency, citations and task compliance, with blind A/B grading for attorney review; benchmarked two GPT models on 48 legal questions to inform an upgrade decision.',
+          ],
+          [
+            'Worked directly with a US law firm client on requirements, and built the alerting and stuck-email recovery layer for their AI platform that reads court emails and bills case fees automatically.',
           ],
         ],
-        stack: ['RAG', 'ChromaDB'],
+        stack: ['Multi-agent', 'RAG', 'LLM evaluation', 'FastAPI', 'PostgreSQL'],
       },
       {
         title: 'Associate AI Engineer',
         period: 'Jul 2025 – Jun 2026',
         points: [
           [
-            'Led backend and AI development of ElixirIQ, an AI-powered QA platform integrating Jira, Bitbucket, GitHub, and payment gateways, cutting manual QA effort by ',
-            { stat: '60%' },
-            '.',
+            'Led backend and AI development of ElixirIQ as the main engineer working with the product owner; used by internal QA teams to create ',
+            { stat: '6,854' },
+            ' test cases and run 5,972 executions across 25+ projects.',
           ],
-          ['Worked on the superadmin flow end to end and the Stripe integration.'],
           [
-            'Developed AI-driven testing for automated test case generation and execution, using LLMs and browser automation.',
+            'Led AI test case generation, which writes test cases ',
+            { stat: '15.1×' },
+            ' faster than manual, with 97% of reviewed cases approved without edits.',
           ],
+          ['Built Stripe billing (subscriptions, AI credits, top-ups, seats) and two-way Jira Cloud sync with a Jira Forge plugin backend.'],
         ],
-        stack: ['LLMs', 'Browser automation', 'Stripe', 'Jira', 'Bitbucket', 'GitHub'],
+        stack: ['Django', 'React', 'LLMs', 'Stripe', 'Jira', 'ChromaDB'],
       },
       {
         title: 'AI Engineer Intern',
         period: 'Mar 2025 – Jun 2025',
         points: [
           [
-            'Developed RAG pipelines and optimized LLM prompts using the OpenAI API, Flask, and Qdrant, improving response relevance and accuracy across AI-powered applications.',
+            'Built TestCraft AI, which embeds codebases into Qdrant to map requirements to code and flag implementation gaps; it later became the foundation of ElixirIQ’s test generation.',
           ],
         ],
         stack: ['OpenAI API', 'Flask', 'Qdrant'],
@@ -211,49 +241,116 @@ export const experience = [
   },
 ];
 
+export const caseStudies = [
+  {
+    id: 'elixiriq',
+    name: 'ElixirIQ',
+    badge: 'In production',
+    kicker: 'AI test management platform · PureLogics',
+    role: 'Main engineer, working directly with the product owner',
+    problem:
+      'QA can’t keep up with AI-assisted development: test cases are written slowly, by hand, against requirements that are often vague.',
+    built: [
+      'The Swarm multi-agent flow: requirement analysis, test generation, browser execution and reporting agents',
+      'Requirement analysis that grades complexity, flags ambiguous wording and proposes assumptions for a person to approve',
+      'Stripe billing (plans, AI credits, seats) and two-way Jira Cloud sync with a Jira Forge plugin',
+      'The dashboards that measure AI output against human QA work',
+    ],
+    metrics: [
+      { value: '15.1×', label: 'faster test writing' },
+      { value: '97%', label: 'approved without edits' },
+      { value: '91.2%', label: 'agreement with human verdicts' },
+    ],
+    diagram: {
+      caption: 'The Swarm flow',
+      steps: [
+        { label: 'Requirement analysis', sub: 'grades complexity, flags ambiguity' },
+        { label: 'Test generation', sub: '~3 s per test case' },
+        { label: 'Execution', sub: 'runs in a real browser' },
+        { label: 'Reporting', sub: 'met & missed requirements' },
+      ],
+    },
+    tags: ['Multi-agent', 'Django', 'React', 'Playwright', 'ChromaDB', 'Stripe', 'Jira'],
+    links: { live: 'https://elixiriq.co' },
+  },
+  {
+    id: 'legalbreeze',
+    name: 'LegalBreeze',
+    badge: 'Client project',
+    kicker: 'Legal-research assistant for Arizona law',
+    role: 'AI engineer on the answer engine',
+    problem:
+      'Answers have to rest on real statutes, and the system has to know when its statute-only corpus can’t answer a federal or case-law question.',
+    built: [
+      'An LLM query classifier that decides when to search the web, with keyword rules kept as a safety net',
+      'Web research limited to trusted legal sources, linking only URLs that were actually retrieved',
+      'Statute scope checks and citation verification with Low / Medium / High confidence',
+      'An audit of the 69,490-chunk knowledge base that found ~1% non-statute content, including entries hijacking answers',
+      'An evaluation harness comparing models on cost, latency, citations and task compliance',
+    ],
+    metrics: [
+      { value: '61→89%', label: 'routing accuracy' },
+      { value: '6 → 0', label: 'missed research triggers' },
+      { value: '69,490', label: 'statute chunks audited' },
+    ],
+    diagram: {
+      caption: 'How a question is routed',
+      steps: [
+        { label: 'Question', sub: 'from the user' },
+        { label: 'Classifier', sub: 'intent, jurisdiction, case law?' },
+        { parallel: [{ label: 'Statute search' }, { label: 'Legal web search' }] },
+        { label: 'Cited answer', sub: 'verified citations only' },
+      ],
+    },
+    tags: ['RAG', 'FAISS', 'OpenAI', 'LLM evaluation', 'Django'],
+    links: { live: 'https://legalbreeze.com' },
+  },
+  {
+    id: 'lawfirm',
+    name: 'Law Firm AI Automation',
+    badge: 'Client project',
+    kicker: 'Court-email processing and automatic billing for a US law firm',
+    role: 'Client-facing backend engineer',
+    problem:
+      'The firm’s platform reads court emails with AI and bills fees to each case automatically, but when something failed, nobody was told.',
+    built: [
+      'An alert system covering 11 event types, one alert per problem and capped to avoid flooding inboxes',
+      'A recovery job that retries stuck court emails and flags old ones for staff review',
+      'Role-based dashboard APIs for billing, review queues and mailbox health',
+      'An access-control fix, plus requirements and handoff docs worked out directly with the client',
+    ],
+    metrics: [
+      { value: '11', label: 'alert event types' },
+      { value: '119', label: 'automated tests added' },
+      { value: '4 wks', label: 'from a new codebase to release' },
+    ],
+    diagram: {
+      caption: 'Where my work sits',
+      steps: [
+        { label: 'Court email', sub: 'arrives in the mailbox' },
+        { label: 'AI reading', sub: 'hearings, deadlines, fees' },
+        { label: 'Case + billing', sub: 'saved to the right case' },
+        { label: 'Alerts & recovery', sub: 'nothing fails silently', mine: true },
+      ],
+    },
+    tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Microsoft Graph', 'Snowflake'],
+    links: {},
+  },
+];
+
 export const projects = [
   {
-    num: '01',
-    badge: 'Production',
-    name: 'ElixirIQ',
-    subtitle: 'AI-powered QA platform at PureLogics',
-    body: 'Integrates Jira, Bitbucket, GitHub, and payment gateways, with AI-driven test case generation and execution using LLMs and browser automation. My work covers the automated QA flow end to end and integrations.',
-    impact: '60% less manual QA effort',
-    tags: ['LangChain', 'Django', 'Stripe', 'Agentic'],
-    links: {
-      live: 'https://elixiriq.co',
-    },
-  },
-  {
-    num: '02',
-    badge: 'Client project',
-    name: 'LegalBreeze',
-    subtitle: 'Legal-domain RAG chatbot built for real users',
-    body: 'Improved retrieval reliability for a legal-domain RAG chatbot built for a client and real users — addressing statute retrieval, jurisdiction validation, hallucination detection, claim verification, and structured response generation.',
-    impact: 'Improved retrieval reliability in production',
-    tags: ['RAG', 'LLM', 'Legal AI'],
-    links: {
-      live: 'https://legalbreeze.com',
-    },
-  },
-  {
-    num: '03',
-    badge: 'Final year project',
     name: 'Eunoia',
-    subtitle: 'AI-driven mental health platform with a RAG-based chatbot',
-    body: 'Co-developed with Gemini API, Chroma DB, and SBERT for retrieval-augmented generation. Contributed to full-stack development in React and Flask.',
+    badge: 'Final year project',
+    body: 'AI-driven mental health platform with a RAG chatbot built on Gemini, Chroma DB and SBERT; full-stack in React and Flask.',
     impact: '90% response accuracy',
-    tags: ['RAG', 'Gemini', 'Chroma DB', 'SBERT', 'React', 'Flask'],
-    links: {
-      github: 'https://github.com/eunoia-mazz/eunoia-app',
-    },
+    tags: ['RAG', 'Gemini', 'React', 'Flask'],
+    links: { github: 'https://github.com/eunoia-mazz/eunoia-app' },
   },
   {
-    num: '04',
     name: 'TestCraft AI',
-    subtitle: 'Calculates requirement coverage from codebase',
-    body: 'Analyzes a codebase and matches it against requirements using vector search, surfacing coverage gaps automatically. Built with OpenAI embeddings, Qdrant for vector search, and a Flask backend.',
-    impact: '40% reduction in manual QA writing',
+    body: 'Matches a codebase against its requirements with vector search and surfaces coverage gaps automatically.',
+    impact: 'Became the foundation of ElixirIQ’s test generation',
     tags: ['OpenAI', 'Qdrant', 'Flask'],
     links: {
       github: 'https://github.com/manahiliqbal/Automated-test-case-generator',
@@ -261,16 +358,44 @@ export const projects = [
     },
   },
   {
-    num: '05',
     name: 'Study Sage',
-    subtitle: 'Intelligent study companion for Q&A, summaries, and flashcards',
-    body: 'Supports context-aware Q&A, PDF summarization, and flashcard generation using LangChain, Gemini API, FAISS, and Flask.',
+    body: 'Study companion for context-aware Q&A over PDFs, summaries, voice interaction and flashcards.',
     impact: '35% less study time',
     tags: ['LangChain', 'Gemini', 'FAISS', 'Flask'],
     links: {
       github: 'https://github.com/manahiliqbal/study-sage',
       demo: 'https://www.loom.com/share/9b8798caea4845b09f2fa57c3f86d9e1',
     },
+  },
+  {
+    name: 'AIris',
+    body: 'Real-time virtual contact lens try-on through the webcam, using MediaPipe FaceMesh and OpenCV to place realistic overlays.',
+    impact: 'Real-time computer vision in the browser',
+    tags: ['React', 'MediaPipe', 'OpenCV'],
+    links: {},
+  },
+];
+
+export const services = [
+  {
+    title: 'RAG chatbots & knowledge assistants',
+    pitch: 'Assistants that answer from your own documents and show where each answer came from, with an evaluation set so you can see the quality.',
+    proof: 'LegalBreeze',
+  },
+  {
+    title: 'AI workflow automation & agents',
+    pitch: 'Connect the tools your team already uses and add AI where judgment is needed — with alerts and recovery so nothing fails silently.',
+    proof: 'Law firm automation',
+  },
+  {
+    title: 'AI-powered QA & test automation',
+    pitch: 'AI test generation and browser test runs so QA keeps pace with development, measured against your own testers.',
+    proof: 'ElixirIQ',
+  },
+  {
+    title: 'Full-stack apps with AI built in',
+    pitch: 'From an MVP to an AI feature in an existing product: React front end, Python back end, billing and deployment.',
+    proof: 'ElixirIQ · Eunoia',
   },
 ];
 
@@ -279,6 +404,7 @@ export const education = {
   degree: 'Bachelor of Science in Computer Science',
   period: 'December 2021 – June 2025',
   gpa: '3.96 / 4.0',
+  honors: 'Gold Medalist',
 };
 
 export const certifications = [
