@@ -100,6 +100,11 @@ export const sectionCopy = {
     subtitle: 'Courses and credentials.',
   },
   contact: {
+    invite: 'Let’s build something that actually works.',
+    intro:
+      'Whether it’s a role, a freelance project or a question about RAG, agents or evaluation, I’d love to hear what you’re working on.',
+    reasons: ['Full-time AI engineering roles', 'Freelance & contract projects', 'Collaborations & conversations'],
+    location: 'Lahore, Pakistan · UTC+5',
     headline: 'Get in touch',
     subtext:
       'Open to roles, collaborations, and thoughtful conversations. Email is the fastest way to reach me.',

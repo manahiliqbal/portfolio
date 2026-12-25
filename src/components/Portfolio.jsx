@@ -16,7 +16,7 @@ import {
   skillClusters,
 } from '../data/portfolioData';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { IconCheck } from './icons';
+import { IconBrandGithub, IconBrandLinkedin, IconCheck, IconFolder, IconMapPin } from './icons';
 import SiteNav from './SiteNav';
 import NotebookDecor, { PaperPin } from './NotebookDecor';
 import EmbeddingScatter from './EmbeddingScatter';
@@ -562,38 +562,60 @@ export default function Portfolio() {
 
         <section id="contact" className="panel panel-contact">
           <NotebookSurface decorKey="contact">
-            <SectionHeading num="07" title="Contact" subtitle={sectionCopy.contact.subtext} />
-            <div className="contact-panel">
-              <h3 className="contact-headline">{sectionCopy.contact.headline}</h3>
-              <a className="contact-email" href={`mailto:${sectionCopy.contact.email}`}>
-                {sectionCopy.contact.email}
-              </a>
-              <div className="contact-actions">
-                <a className="btn btn-primary" href={`mailto:${sectionCopy.contact.email}`}>
-                  Send email
+            <SectionHeading num="07" title="Contact" />
+            <div className="contact-layout">
+              <div className="contact-invite">
+                <p className="contact-invite-title">{sectionCopy.contact.invite}</p>
+                <p className="contact-invite-text">{sectionCopy.contact.intro}</p>
+                <ul className="contact-reasons">
+                  {sectionCopy.contact.reasons.map((reason) => (
+                    <li key={reason}>{reason}</li>
+                  ))}
+                </ul>
+                <p className="contact-location">
+                  <IconMapPin size={13} /> {sectionCopy.contact.location}
+                </p>
+              </div>
+
+              <div className="contact-card">
+                <p className="contact-card-label">Write to me</p>
+                <a className="contact-card-email" href={`mailto:${sectionCopy.contact.email}`}>
+                  {sectionCopy.contact.email}
                 </a>
-                <CopyEmailButton email={sectionCopy.contact.email} />
-                {hero.resumeUrl && (
-                  <a className="btn btn-ghost" href={hero.resumeUrl} download>
-                    Résumé ↓
+                <div className="contact-card-actions">
+                  <a className="btn btn-primary" href={`mailto:${sectionCopy.contact.email}`}>
+                    Send email
                   </a>
-                )}
-                <a
-                  className="btn btn-ghost"
-                  href={hero.contacts.find((c) => c.icon === 'linkedin')?.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  className="btn btn-ghost"
-                  href={hero.contacts.find((c) => c.icon === 'github')?.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
+                  <CopyEmailButton email={sectionCopy.contact.email} />
+                </div>
+                <ul className="contact-links">
+                  <li>
+                    <a href={hero.contacts.find((c) => c.icon === 'linkedin')?.href} target="_blank" rel="noopener noreferrer">
+                      <IconBrandLinkedin size={16} />
+                      <span className="contact-link-name">LinkedIn</span>
+                      <span className="contact-link-value">{hero.contacts.find((c) => c.icon === 'linkedin')?.value}</span>
+                      <span className="contact-link-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href={hero.contacts.find((c) => c.icon === 'github')?.href} target="_blank" rel="noopener noreferrer">
+                      <IconBrandGithub size={16} />
+                      <span className="contact-link-name">GitHub</span>
+                      <span className="contact-link-value">{hero.contacts.find((c) => c.icon === 'github')?.value}</span>
+                      <span className="contact-link-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                  {hero.resumeUrl && (
+                    <li>
+                      <a href={hero.resumeUrl} download>
+                        <IconFolder size={16} />
+                        <span className="contact-link-name">Résumé</span>
+                        <span className="contact-link-value">PDF, one page</span>
+                        <span className="contact-link-arrow" aria-hidden="true">↓</span>
+                      </a>
+                    </li>
+                  )}
+                </ul>
               </div>
             </div>
           </NotebookSurface>

@@ -1,31 +1,38 @@
 import { useEffect, useState } from 'react';
 
-export function useActiveSection(sectionIds, rootMargin = '-20% 0px -55% 0px') {
+/** The active section is the last one whose top has scrolled past a line `offset` down the viewport.
+    Position-based rather than intersection-ratio-based, so very tall sections still activate. */
+export function useActiveSection(sectionIds, offset = 0.35) {
   const [activeId, setActiveId] = useState(sectionIds[0]);
 
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    let frame = 0;
 
-    if (!elements.length) return undefined;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * offset;
+      let current = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      setActiveId(atBottom ? sectionIds[sectionIds.length - 1] : current);
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
 
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin, threshold: [0.15, 0.35, 0.55] },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [sectionIds, rootMargin]);
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [sectionIds, offset]);
 
   return activeId;
 }

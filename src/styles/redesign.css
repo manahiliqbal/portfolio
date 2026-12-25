@@ -64,6 +64,7 @@
 
 .hero-stat {
   position: relative;
+  container-type: inline-size;
   margin: 0;
   padding: 22px 18px 16px;
   background: var(--paper);
@@ -95,6 +96,9 @@
 .hero-stat-value {
   font-family: var(--font-serif);
   font-size: clamp(32px, 3.6vw, 42px);
+  /* scale with the card so longer values like "61→89%" never overflow it */
+  font-size: clamp(26px, 21cqi, 42px);
+  white-space: nowrap;
   font-style: italic;
   line-height: 1;
   color: var(--accent);
@@ -129,6 +133,17 @@
 
 .hero-milestone span {
   color: #e0b84a;
+}
+
+/* Let the proof row break out of the 760px hero column on desktop */
+@media (min-width: 961px) {
+  .hero-stats {
+    width: min(920px, calc(100vw - 160px));
+    max-width: none;
+    position: relative;
+    left: 50%;
+    translate: -50% 0;
+  }
 }
 
 @keyframes card-drop {
@@ -583,6 +598,41 @@
   white-space: nowrap;
 }
 
+/* Use the full content width like the other sections; on wide screens each role
+   gets a title column on the left and its bullets on the right */
+.timeline {
+  max-width: none;
+}
+
+@media (min-width: 1100px) {
+  .role {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    column-gap: 44px;
+    align-items: start;
+  }
+
+  .role-head {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 0;
+    position: sticky;
+    top: 84px;
+  }
+
+  .role .timeline-points,
+  .role .timeline-stack {
+    grid-column: 2;
+  }
+
+  .role .timeline-points li {
+    max-width: 860px;
+  }
+}
+
 /* ── Skills as compact rows ── */
 .skills-compact {
   scroll-margin-top: 80px;
@@ -905,5 +955,213 @@
   .service-card,
   .hero-stat {
     transform: none;
+  }
+}
+
+/* Justified body copy on wider screens; hyphenation keeps the word spacing even.
+   Phones stay left-aligned, where justified lines get gappy. */
+@media (min-width: 769px) {
+  .about-copy p,
+  .timeline-points li,
+  .case-text,
+  .case-list li,
+  .mini-body,
+  .service-pitch {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+/* ── Contact ── */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.contact-invite-title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4vw, 46px);
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.contact-invite-text {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  margin: 0 0 22px;
+  max-width: 520px;
+}
+
+.contact-reasons {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-reasons li {
+  position: relative;
+  padding-left: 22px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.contact-reasons li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.contact-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.contact-card {
+  position: relative;
+  padding: 34px 32px 22px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 24px 44px -30px rgba(42, 32, 22, 0.55);
+  transform: rotate(0.6deg);
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 72px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(232, 160, 180, 0.45);
+}
+
+.contact-card-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.contact-card-email {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-style: italic;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--accent-pill-border);
+  margin-bottom: 22px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.contact-card-email:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.contact-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.contact-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px dashed var(--rule);
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px dashed var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.contact-links li:last-child a {
+  border-bottom: none;
+}
+
+.contact-links svg {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
+.contact-link-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+}
+
+.contact-link-value {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-link-arrow {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.contact-links a:hover,
+.contact-links a:hover svg,
+.contact-links a:hover .contact-link-arrow {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-card {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-card {
+    padding: 30px 18px 16px;
+  }
+
+  .contact-link-value {
+    display: none;
+  }
+
+  .contact-link-arrow {
+    margin-left: auto;
   }
 }
